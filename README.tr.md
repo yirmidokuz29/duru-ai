@@ -152,6 +152,10 @@ Staging ortamında güncel tam regresyon doğrulaması (`2026-12-12`, Windows ü
 
 ---
 
+## Geliştirme Durumu
+
+Herkese açık depodaki mevcut kaynak kod, özel staging çalışmalarından ayrı tutulur. Yayın sınırları, staging ilerlemesi ve sağlayıcı/güvenlik durumu için [Geliştirme Durumu](docs/DEVELOPMENT_STATUS.md) sayfasına bakın. Bu README'deki test sayıları yalnızca bu depoda yayımlanmış kaynak kodu ifade eder.
+
 ## Dokümantasyon ve Topluluk
 
 - [İngilizce README (`README.md`)](README.md)
