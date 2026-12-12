@@ -46,7 +46,10 @@ This roadmap tracks verified architectural milestones across Duru.ai's developme
 
 ---
 
-## Phase 3.5+ & Future Milestones *(Planned — Not Yet Implemented)*
+## Phase 3.5+ & Future Milestones *(In Progress in Private Staging; Public Release Pending)*
+
+> **Publication boundary:** Groups 1–10 of the private Phase 3.5 staging work were reported complete on 2026-12-12; Group 11 remains pending. Those changes have not been transferred to this public source tree. The published code therefore retains the fail-closed G082 restriction, and the OS-level isolation milestone below remains **not implemented** until independently verified and published. See [Development Status](docs/DEVELOPMENT_STATUS.md).
+
 
 - [ ] **Phase 3.5 — Windows OS-Level Process & Filesystem Isolation:** OS-enforced sandboxing (Restricted Token / AppContainer / Job Object) for external CLI providers (`AntigravityG082Adapter`) before lifting the fail-closed `POLICY_BLOCK` default.
 - [ ] **Multi-Agent Coordination Layer:** Protocol-driven multi-agent collaboration with shared attempt budget ceilings and workspace isolation.
