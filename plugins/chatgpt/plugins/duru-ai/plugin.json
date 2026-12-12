@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "duru-ai",
+  "version": "0.4.1",
+  "description": "Duru.ai local-first multi-provider AI task orchestrator and MCP bridge (Primary CLI -> NVIDIA NIM -> Ollama Local).",
+  "author": {
+    "name": "Duru.ai Local"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Duru.ai",
+        "shortDescription": "Yerel AI gorev orkestratoru",
+        "longDescription": "ChatGPT Desktop ve Codex üzerinden Duru.ai görev kuyruğunu yönetir, sağlayıcı durumlarını sorgular, sonuçları okur ve devir geçmişini takip eder.",
+        "developerName": "Duru.ai Local",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Duru.ai sistem durumunu ve sağlayıcı durumlarını getir.",
+          "İzole test çalışma alanında DURU_TEST.txt oluşturacak bir Duru.ai görevi başlat.",
+          "Son Duru.ai görevinin durumunu, sonucunu ve devir geçmişini kontrol et."
+        ]
+      }
+    }
+  }
+}

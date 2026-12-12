@@ -1,0 +1,20 @@
+{
+  "name": "duru-local-marketplace",
+  "interface": {
+    "displayName": "Duru.ai Yerel Eklentiler"
+  },
+  "plugins": [
+    {
+      "name": "duru-ai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/duru-ai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "duru_ai": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "duru.interfaces.mcp",
+        "--root",
+        "${DURU_PROJECT_ROOT}",
+        "--stdio"
+      ],
+      "cwd": "${DURU_PROJECT_ROOT}",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "startup_timeout_sec": 15,
+      "tool_timeout_sec": 120,
+      "default_tools_approval_mode": "approve",
+      "tools": {
+        "submit_task": {
+          "approval_mode": "prompt"
+        },
+        "cancel_task": {
+          "approval_mode": "prompt"
+        }
+      }
+    }
+  }
+}

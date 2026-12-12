@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duru.ai — Yerel Görev Yönetim Paneli</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Duru.ai — Yerel Yönetim Paneli</h1>
+      <p class="subtitle">Yalnızca 127.0.0.1 üzerinde çalışır · Sır içermez</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="refresh-btn" type="button" class="btn secondary">Yenile</button>
+      <button id="theme-toggle" type="button" class="btn secondary">Tema Değiştir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Genel Durum -->
+    <section id="sec-overview" class="card">
+      <h2>1. Genel Durum</h2>
+      <div id="overview-stats" class="stats-grid"></div>
+    </section>
+
+    <!-- 2. Yeni Görev Oluşturma -->
+    <section id="sec-create-task" class="card">
+      <h2>2. Yeni Görev Oluşturma</h2>
+      <form id="create-task-form" class="form-grid">
+        <label>Başlık <input id="task-title" type="text" placeholder="Örn: Birim test ekle" /></label>
+        <label>Çalışma Alanı Yolu * <input id="task-workspace" type="text" required placeholder="Örn: ./workspace/sample_project" /></label>
+        <label class="full">Görev Hedefi * <textarea id="task-goal" rows="3" required placeholder="Yapılacak işi açıkça tanımlayın..."></textarea></label>
+        <label>Planlanan Adımlar (virgülle) <input id="task-steps" type="text" placeholder="analiz, uygulama, test" /></label>
+        <label>Tekil Anahtar (dedupe_key) <input id="task-dedupe" type="text" placeholder="İsteğe bağlı" /></label>
+        <label class="full">Alt Görev Planı (JSON, isteğe bağlı)
+          <textarea id="task-plan" rows="3" placeholder='[{"key":"hazirlik","goal":"…","acceptance_criteria":["…"],"artifacts":{"cikti.txt":"SHA-256"}}]'></textarea>
+        </label>
+        <div class="full form-actions">
+          <button type="submit" class="btn primary">Görev Oluştur</button>
+          <span id="create-task-msg" class="status-msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Bekleyen Görevler -->
+    <section id="sec-pending" class="card">
+      <h2>3. Bekleyen Görevler</h2>
+      <div id="pending-tasks-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 4. Aktif Görevler -->
+    <section id="sec-active" class="card">
+      <h2>4. Aktif Görevler</h2>
+      <div id="active-tasks-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 5. Tamamlanan ve Başarısız Görevler -->
+    <section id="sec-finished" class="card">
+      <h2>5. Tamamlanan ve Başarısız Görevler</h2>
+      <div id="finished-tasks-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 6. Sağlayıcı Durumları -->
+    <section id="sec-providers" class="card">
+      <h2>6. Sağlayıcı Durumları</h2>
+      <div id="providers-status-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 7. Sağlayıcı Önceliği -->
+    <section id="sec-priority" class="card">
+      <h2>7. Sağlayıcı Önceliği</h2>
+      <p class="hint">Pasif, ToS-onaysız veya ücretli sağlayıcılar panelden etkinleştirilemez; yalnızca sırası değiştirilebilir.</p>
+      <div id="priority-editor" class="priority-list"></div>
+      <div class="form-actions">
+        <button id="save-priority-btn" type="button" class="btn primary">Önceliği Kaydet</button>
+        <span id="priority-msg" class="status-msg"></span>
+      </div>
+    </section>
+
+    <!-- 8. Görev Devir Geçmişi -->
+    <section id="sec-task-plans" class="card">
+      <h2>Ana Görevler ve Alt Görevler</h2>
+      <div id="task-plans-list" class="table-wrap"></div>
+    </section>
+
+    <section id="sec-handoffs" class="card">
+      <h2>8. Görev Devir Geçmişi (HandoffPacket)</h2>
+      <div id="handoffs-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 9. Kota ve Bekleme Süreleri -->
+    <section id="sec-quotas" class="card">
+      <h2>9. Kota ve Bekleme Süreleri</h2>
+      <div id="quotas-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 10. Ortak Proje Hafızası -->
+    <section id="sec-memory" class="card">
+      <h2>10. Ortak Proje Hafızası</h2>
+      <div id="memory-view" class="table-wrap"></div>
+    </section>
+
+    <!-- 11. Denetim Kayıtları -->
+    <section id="sec-audit" class="card">
+      <h2>11. Denetim Kayıtları</h2>
+      <div id="audit-list" class="table-wrap"></div>
+    </section>
+
+    <!-- 12. Sistem Ayarları -->
+    <section id="sec-settings" class="card">
+      <h2>12. Sistem Ayarları</h2>
+      <div id="settings-view" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+name: CI Regression & Architecture Checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Windows Python ${{ matrix.python-version }}
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify zero third-party dependencies, 9-module DAG, and allow_paid=false policy
+        shell: pwsh
+        run: |
+          python -c @"
+          import ast, pathlib, sys, tomllib
+
+          repo = pathlib.Path('.')
+
+          # 1. Verify pyproject.toml has zero runtime dependencies
+          pyproject = tomllib.loads((repo / 'pyproject.toml').read_text(encoding='utf-8'))
+          deps = pyproject.get('project', {}).get('dependencies', [])
+          assert deps == [], f'Expected zero runtime dependencies, found: {deps}'
+
+          # 2. Verify allow_paid = false in tracked configs
+          providers_cfg = tomllib.loads((repo / 'config/providers.toml').read_text(encoding='utf-8'))
+          assert providers_cfg['system']['allow_paid'] is False, 'providers.toml must keep allow_paid = false'
+          system_cfg = tomllib.loads((repo / 'config/system.toml').read_text(encoding='utf-8'))
+          assert system_cfg['grok']['allow_paid'] is False, 'system.toml must keep grok.allow_paid = false'
+          assert system_cfg['grok']['enabled'] is False, 'system.toml must keep grok.enabled = false'
+
+          # 3. Verify stdlib-only imports & zero circular imports in src/duru
+          stdlib = sys.stdlib_module_names
+          src_root = repo / 'src' / 'duru'
+          deps_graph = {}
+          third_party = []
+          for f in sorted(src_root.rglob('*.py')):
+              rel = f.relative_to(src_root)
+              pkg = rel.parts[0] if len(rel.parts) > 1 else '(root)'
+              deps_graph.setdefault(pkg, set())
+              tree = ast.parse(f.read_text(encoding='utf-8'))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Import):
+                      for alias in node.names:
+                          top = alias.name.split('.')[0]
+                          if top not in stdlib and top != 'duru':
+                              third_party.append((str(rel), top))
+                          elif top == 'duru':
+                              parts = alias.name.split('.')
+                              if len(parts) > 1 and parts[1] != pkg:
+                                  deps_graph[pkg].add(parts[1])
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      top = node.module.split('.')[0]
+                      if top not in stdlib and top != 'duru':
+                          third_party.append((str(rel), top))
+                      elif top == 'duru':
+                          parts = node.module.split('.')
+                          if len(parts) > 1 and parts[1] != pkg:
+                              deps_graph[pkg].add(parts[1])
+
+          assert not third_party, f'Third-party imports forbidden: {third_party}'
+          assert deps_graph.get('core', set()) == set(), f'duru.core must have 0 internal deps: {deps_graph.get("core")}'
+
+          visited, stack = set(), set()
+          def dfs(u):
+              visited.add(u)
+              stack.add(u)
+              for v in deps_graph.get(u, ()):
+                  assert v not in stack, f'Circular dependency detected involving {u} -> {v}'
+                  if v not in visited:
+                      dfs(v)
+              stack.remove(u)
+
+          for node in deps_graph:
+              if node not in visited:
+                  dfs(node)
+
+          print('Architecture, dependency, and allow_paid=false checks PASSED.')
+          "@
+
+      - name: Run regression test suite (offline CI mode)
+        shell: pwsh
+        env:
+          PYTHONPATH: "${{ github.workspace }}\\src;${{ github.workspace }}"
+        run: |
+          python -c @"
+          import os, sys, unittest
+
+          # Live local Ollama daemon is not present on GitHub-hosted runners.
+          # Skip only the single live-Ollama E2E test when DURU_LIVE_OLLAMA != '1'.
+          LIVE_ONLY = {
+              'test_07_live_ollama_via_normal_submit_and_run_task',
+          }
+
+          def filter_suite(suite):
+              filtered = unittest.TestSuite()
+              for item in suite:
+                  if isinstance(item, unittest.TestSuite):
+                      filtered.addTest(filter_suite(item))
+                  else:
+                      method_name = getattr(item, '_testMethodName', '')
+                      if method_name in LIVE_ONLY and os.environ.get('DURU_LIVE_OLLAMA') != '1':
+                          continue
+                      filtered.addTest(item)
+              return filtered
+
+          loader = unittest.TestLoader()
+          discovered = loader.discover(start_dir='tests', top_level_dir='.')
+          suite = filter_suite(discovered)
+          runner = unittest.TextTestRunner(verbosity=2)
+          result = runner.run(suite)
+          sys.exit(0 if result.wasSuccessful() else 1)
+          "@

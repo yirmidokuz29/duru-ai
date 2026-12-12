@@ -1,0 +1,23 @@
+# Duru.ai System Configuration Template (Safe for version control)
+# Machine-specific overrides belong in `config/system.local.toml` (gitignored)
+# or environment variables (`DURU_PROJECT_ROOT`, `DURU_AI_MEMORY_ROOT`,
+# `DURU_AI_MEMORY_SOURCES`, `DURU_PROTECTED_PATHS`, `DURU_PRODUCTION_ROOT`,
+# `DURU_BACKUP_ROOT`).
+
+[paths]
+# Leave empty to resolve via DURU_AI_MEMORY_ROOT environment variable
+ai_memory_root = ""
+# Optional additional read-only AI-Memory / canonical directories to protect
+ai_memory_sources = []
+# Additional machine-specific directories blocked from workspace tool access
+protected_paths = []
+
+[security]
+# MCP token storage mode: "dpapi" (Windows CryptProtectData)
+mcp_token_storage = "dpapi"
+allow_plaintext_token_in_git = false
+
+[grok]
+# Grok for Builders future integration target; paid calls are strictly disabled by default
+enabled = false
+allow_paid = false

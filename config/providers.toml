@@ -1,0 +1,86 @@
+# Duru.ai — System and Provider Configuration (Master Architecture)
+# Provider priority is configured here rather than hardcoded in core modules.
+# Define machine-specific protected paths in `config/system.local.toml` (gitignored)
+# or via environment variables (`DURU_PROTECTED_PATHS`, `DURU_AI_MEMORY_ROOT`,
+# `DURU_AI_MEMORY_SOURCES`, `DURU_PRODUCTION_ROOT`, `DURU_BACKUP_ROOT`).
+
+[system]
+dashboard_host = "127.0.0.1"
+dashboard_port = 8765
+mcp_host = "127.0.0.1"
+mcp_port = 8766
+allow_paid = false
+auth_error_policy = "safe_halt"
+max_total_attempts_per_task = 7
+max_handoffs_per_task = 3
+lease_ttl_seconds = 120
+protected_paths = []
+
+[[providers]]
+id = "antigravity_g082"
+display_name = "Antigravity CLI (Primary)"
+priority = 1
+enabled = true
+manual_only = false
+tos_verified = true
+cost_tier = "subscription"
+max_retries = 1
+backoff_seconds = 1.0
+cooldown_seconds = 900
+timeout_seconds = 300
+expected_account_label = "Primary Account"
+
+[[providers]]
+id = "nvidia_nim"
+display_name = "NVIDIA API"
+priority = 2
+enabled = true
+manual_only = false
+tos_verified = true
+cost_tier = "free_tier"
+base_url = "https://integrate.api.nvidia.com/v1"
+model = "nvidia/nemotron-3.5-lightning-30b-a3b"
+fallback_models = [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "mistralai/mistral-large-4-1t-a52b",
+]
+api_key_env = "NVIDIA_NIM_API_KEY"
+max_retries = 2
+backoff_seconds = 1.0
+cooldown_seconds = 120
+rpm_limit = 30
+timeout_seconds = 120
+http_max_retries = 2
+max_tool_rounds = 10
+max_tokens = 4096
+
+[[providers]]
+id = "ollama_local"
+display_name = "Ollama Local Model"
+priority = 3
+enabled = true
+manual_only = false
+tos_verified = true
+cost_tier = "free_tier"
+base_url = "http://127.0.0.1:11434"
+model = "qwen3:4b-instruct-2507-q4_K_M"
+max_retries = 1
+backoff_seconds = 1.0
+cooldown_seconds = 60
+timeout_seconds = 120
+http_max_retries = 0
+max_tool_rounds = 10
+max_tokens = 2048
+
+[[providers]]
+id = "xai_grok"
+display_name = "xAI Grok (Future)"
+priority = 4
+enabled = false
+manual_only = true
+tos_verified = false
+cost_tier = "paid_api"
+max_retries = 0
+backoff_seconds = 0.0
+cooldown_seconds = 1800
+timeout_seconds = 120
