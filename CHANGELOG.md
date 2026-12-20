@@ -9,6 +9,7 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 > **Note:** Target next version is `v0.6.0` (no release tag created yet). Future capabilities—such as live xAI / Grok integration and Windows OS-level CLI sandboxing—are **not** active yet and are excluded from completed entries.
 
 ### Added
+- **Public Development Status:** Added `docs/DEVELOPMENT_STATUS.md` to distinguish the published repository baseline from Phase 3.5 and 7.3 staging progress and document the public release gate.
 - **Open-Source Release Package:**
   - `README.md` (English) and `README.tr.md` (Turkish) aligned with the verified 9-module / 67-module architecture, current 422-test regression baseline, and honest future xAI / Grok roadmap.
   - `LICENSE` (Apache License 2.0 — verified compatible with zero external runtime dependencies).

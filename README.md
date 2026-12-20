@@ -152,6 +152,10 @@ Latest full regression verification in staging (`2026-12-12`, Python 3.14 on Win
 
 ---
 
+## Development Status
+
+The public repository baseline is intentionally kept distinct from private staging work. See [Development Status](docs/DEVELOPMENT_STATUS.md) for the current publication boundary, staging progress, and provider/security status. Test counts in this README refer only to the source currently published in this repository.
+
 ## Documentation & Community
 
 - [Turkish README (`README.tr.md`)](README.tr.md)
