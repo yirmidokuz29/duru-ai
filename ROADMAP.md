@@ -18,7 +18,7 @@ This roadmap tracks verified architectural milestones across Duru.ai's developme
 
 - [x] **9-Module Layered Package Structure (`src/duru/`):** `core`, `data`, `execution`, `governance`, `integrations`, `intelligence`, `interfaces`, `operations`, `providers` with zero circular dependencies and zero `duru.core` internal imports.
 - [x] **AI-Memory V2 SHA-256 Trust Verification:** Read-only startup verification (`ai_memory_trust`) halting execution on tampering (`POLICY_BLOCK` / `FAILED_POLICY`).
-- [x] **Staging Isolation & Release Governance:** Keep a Changelog standard, version consistency (`0.6.0`), and private GitHub repository (`yirmidokuz29/duru-ai`) initialization.
+- [x] **Staging Isolation & Release Governance:** Keep a Changelog standard, version consistency (`0.6.0`), and initialization of the public repository.
 
 ---
 
@@ -48,7 +48,7 @@ This roadmap tracks verified architectural milestones across Duru.ai's developme
 
 ## Phase 3.5+ & Future Milestones *(In Progress in Private Staging; Public Release Pending)*
 
-> **Publication boundary:** Groups 1–10 of the private Phase 3.5 staging work were reported complete on 2026-12-12; Group 11 remains pending. Those changes have not been transferred to this public source tree. The published code therefore retains the fail-closed G082 restriction, and the OS-level isolation milestone below remains **not implemented** until independently verified and published. See [Development Status](docs/DEVELOPMENT_STATUS.md).
+> **Publication boundary:** Phase 7.3 testing is in progress in staging. Public users still have the G082 restriction shown below. See [Development Status](docs/DEVELOPMENT_STATUS.md) for milestones and outstanding checks.
 
 
 - [ ] **Phase 3.5 — Windows OS-Level Process & Filesystem Isolation:** OS-enforced sandboxing (Restricted Token / AppContainer / Job Object) for external CLI providers (`AntigravityG082Adapter`) before lifting the fail-closed `POLICY_BLOCK` default.
