@@ -1,9 +1,9 @@
 # Duru.ai — Development Status
 
-**Last updated:** 2026-12-12  
+**Last updated:** 2026-12-20  
 **Public repository:** `yirmidokuz29/duru-ai`  
 **Public branch:** `main`  
-**Development branch:** `phase-3.5-sync`
+**Documentation branch:** `phase-3.5-sync`
 
 ## Public release baseline
 
@@ -19,13 +19,11 @@ These figures describe the public repository baseline only. They must not be sil
 
 ## Private staging development
 
-A separate local staging workspace is being used for Phase 3.5 work. According to the development handoff recorded on 2026-12-12:
+The December 12 handoff recorded Phase 3.5 groups 1–10 as complete in staging. Group 11 was pending at that checkpoint.
 
-- Groups 1–10 have been completed and locally committed in the staging repository.
-- Group 11 has not yet been completed or accepted.
-- The staging work includes architecture, memory/intelligence, provider/execution, runtime security, tests, OSS/CI hygiene, and documentation work.
-- The staging commit history has not been pushed to this public repository.
-- Therefore, completion of local staging groups does not mean those changes are already part of this public source tree.
+As of December 20, Phase 7.3 work in staging includes review and test steps for multi-agent tasks, provider spending controls, and consistent task labels in the dashboard. Linux deployment checks, temporary chat privacy checks, and independent review remain open.
+
+These changes are under evaluation. The public package still has the features and test coverage listed above. No new release or server deployment is announced here.
 
 ## Security and provider status
 
