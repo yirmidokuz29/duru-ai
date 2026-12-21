@@ -1,5 +1,7 @@
 # AGENTS.md — Duru.ai Developer & AI Agent Operating Rules
 
+In project discussions, “Gökçe” refers to GPT/ChatGPT. “Duru” refers to the local personal assistant developed in this project. Keep technical model and API identifiers unchanged.
+
 This file defines **binding architectural, security, and testing rules** for all AI coding agents and automation tools working on the **Duru.ai** repository.
 
 ---
